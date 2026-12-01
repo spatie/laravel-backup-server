@@ -26,7 +26,7 @@ composer require spatie/laravel-backup-server
 
 ## Usage
 
-Extensive documention is available [on our documentation site](https://docs.spatie.be/laravel-backup-server/)
+Extensive documention is available [on our documentation site](https://spatie.be/docs/laravel-backup-server/)
 
 
 ## Changelog
