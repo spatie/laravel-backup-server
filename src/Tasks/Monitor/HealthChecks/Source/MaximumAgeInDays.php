@@ -29,7 +29,7 @@ class MaximumAgeInDays extends SourceHealthCheck
         $maximumHealthAgeInDays = $this->maximumHealthyAgeInDays($source);
 
         if ($youngestCompletedBackup->created_at->diffInDays() >= $this->maximumHealthyAgeInDays($source)) {
-            return HealthCheckResult::failed("Latest backup is older then {$maximumHealthAgeInDays}".Str::plural('day', $maximumHealthAgeInDays));
+            return HealthCheckResult::failed("Latest backup is older than {$maximumHealthAgeInDays} ".Str::plural('day', $maximumHealthAgeInDays));
         }
 
         return HealthCheckResult::ok();

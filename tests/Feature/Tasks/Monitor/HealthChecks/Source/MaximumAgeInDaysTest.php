@@ -28,7 +28,7 @@ it('will start failing if there is no backup taken in the configured amount of d
     $this->assertHealthCheckFails($this->maximumAgeDaysHealthCheck->getResult($this->source));
 });
 
-it('will start failing if the youngest backup is older then the configured amount of days', function () {
+it('will start failing if the youngest backup is older than the configured amount of days', function () {
     TestTime::addHours(12);
 
     (new BackupFactory)->completed()->source($this->source)->create();
