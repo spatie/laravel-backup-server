@@ -2,6 +2,10 @@
 
 All notable changes to `laravel-backup-server` will be documented in this file
 
+## 2026-12-03
+
+- Fix backup age health check wording
+
 ## 4.4.1 - 2026-10-19
 
 ### Maintenance
