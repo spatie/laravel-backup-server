@@ -2,6 +2,23 @@
 
 All notable changes to `laravel-backup-server` will be documented in this file
 
+## 4.4.2 - 2026-12-07
+
+### What's Changed
+
+* Bump follow-redirects from 1.16.0 to 1.16.1 by @dependabot[bot] in https://github.com/spatie/laravel-backup-server/pull/138
+* Bump actions/setup-node from 6 to 7 by @dependabot[bot] in https://github.com/spatie/laravel-backup-server/pull/139
+* Bump follow-redirects from 1.16.1 to 1.16.2 by @dependabot[bot] in https://github.com/spatie/laravel-backup-server/pull/140
+* Test PHP 8.6 alongside PHP 8.5 by @freekmurze in https://github.com/spatie/laravel-backup-server/pull/141
+* correct documentation link in README by @fiammybe in https://github.com/spatie/laravel-backup-server/pull/142
+* Fix backup age health check wording by @eugenefvdm in https://github.com/spatie/laravel-backup-server/pull/143
+
+### New Contributors
+
+* @fiammybe made their first contribution in https://github.com/spatie/laravel-backup-server/pull/142
+
+**Full Changelog**: https://github.com/spatie/laravel-backup-server/compare/4.4.1...4.4.2
+
 ## 2026-12-03
 
 - Fix backup age health check wording
