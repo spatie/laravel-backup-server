@@ -5,6 +5,8 @@ use Spatie\BackupServer\Models\Destination;
 use Spatie\BackupServer\Models\Source;
 use Spatie\BackupServer\Notifications\Notifications\UnhealthyDestinationFoundNotification;
 use Spatie\BackupServer\Notifications\Notifications\UnhealthySourceFoundNotification;
+use Spatie\BackupServer\Tasks\Monitor\HealthChecks\Source\MaximumAgeInDays;
+use Spatie\BackupServer\Tests\Factories\BackupFactory;
 use Spatie\BackupServer\Tests\TestCase;
 
 uses(TestCase::class);
@@ -28,6 +30,29 @@ it('will send a notification if a destination is not reachable', function () {
 
     Notification::assertSentTo($this->configuredNotifiable(), UnhealthyDestinationFoundNotification::class);
 });
+
+it('includes the backup age warning in the notification mail', function (int $maximumAgeInDays, string $expectedMessage) {
+    config()->set('backup-server.monitor.source_health_checks', [MaximumAgeInDays::class => $maximumAgeInDays]);
+    config()->set('backup-server.monitor.destination_health_checks', []);
+
+    $source = Source::factory()->create(['created_at' => now()->subMonth()]);
+
+    (new BackupFactory)->completed()->source($source)->create([
+        'created_at' => now()->subDays($maximumAgeInDays + 1),
+    ]);
+
+    $this->artisan('backup-server:monitor')->assertExitCode(0);
+
+    Notification::assertSentTo($this->configuredNotifiable(), UnhealthySourceFoundNotification::class, function ($notification) use ($expectedMessage) {
+        expect($notification->event->failureMessages)->toBe([$expectedMessage]);
+        expect((string) $notification->toMail()->render())->toContain($expectedMessage);
+
+        return true;
+    });
+})->with([
+    'one day' => [1, 'Latest backup is older than 1 day'],
+    'multiple days' => [2, 'Latest backup is older than 2 days'],
+]);
 
 it('will send if the source is not paused', function () {
     Source::factory()->create([
